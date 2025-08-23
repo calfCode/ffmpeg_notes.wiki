@@ -93,7 +93,10 @@ Whip：把 WebRTC 流“推”给服务器 的标准协议，相当于 “RTMP �
 
 # 新滤镜
 • colordetect、pad_cuda、scale_d3d11、Whisper 等  
-colordetect：自动识别画面中主色、场景切换、黑场/彩条 并打印时间戳，相当于“机器眼”帮你读视频。应用场景：做内容审核、自动分段、色彩统计报告；跑大批量片源时先让它扫一遍。  
+colordetect：自动识别画面中主色、场景切换、黑场/彩条 并打印时间戳，相当于“机器眼”帮你读视频。应用场景：做内容审核、自动分段、色彩统计报告；跑大批量片源时先让它扫一遍。    
+
+ffmpeg -i in.mp4 -vf colordetect -f null -  
+  
 pad_cuda：NVIDIA GPU 加速的画布扩展，把视频四周填满指定颜色或图案，处理速度≈CPU 的 5~10×。应用场景：需要把 16:9 补成 4:3、给竖屏视频加背景、直播加边框 且显卡是 NVIDIA 时。 
  
 scale_d3d11：D3D11 硬件管线下的缩放，调用 GPU 的 Video Processor 把画面放大/缩小，几乎不占 CPU。应用场景：Windows 上用 D3D11VA 硬解时顺手做 分辨率适配、窗口缩放；播放器/转码都能用。  

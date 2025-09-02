@@ -421,6 +421,900 @@ u
 
 请注意，在ffmpeg中，通过元数据匹配只能在输入文件中正常工作。  
 
+## 5.2 通用选项
+这些选项在所有 ff* 工具中共享。  
+
+-L  
+
+显示许可证。  
+
+-h, -?, -help, --help [arg]  
+
+显示帮助。可以指定一个可选参数来打印关于特定项目的帮助。如果没有指定参数，则只显示基本（非高级）工具选项。  
+
+    arg 的可能值为：  
+
+        long  
+
+        打印高级工具选项以及基本工具选项。  
+
+        full  
+
+        打印完整的选项列表，包括编码器、解码器、解复用器、复用器、过滤器等的共享和私有选项。  
+
+        decoder=decoder_name  
+
+        打印名为 decoder_name 的解码器的详细信息。使用 -decoders 选项可以获取所有解码器的列表。  
+
+        encoder=encoder_name  
+
+        打印名为 encoder_name 的编码器的详细信息。使用 -encoders 选项可以获取所有编码器的列表。  
+
+        demuxer=demuxer_name  
+
+        打印名为 demuxer_name 的解复用器的详细信息。使用 -formats 选项可以获取所有解复用器和复用器的列表。  
+
+        muxer=muxer_name  
+
+        打印名为 muxer_name 的复用器的详细信息。使用 -formats 选项可以获取所有复用器和解复用器的列表。  
+
+        filter=filter_name  
+
+        打印名为 filter_name 的过滤器的详细信息。使用 -filters 选项可以获取所有过滤器的列表。  
+
+        bsf=bitstream_filter_name  
+
+        打印名为 bitstream_filter_name 的比特流过滤器的详细信息。使用 -bsfs 选项可以获取所有比特流过滤器的列表。  
+
+        protocol=protocol_name  
+
+        打印名为 protocol_name 的协议的详细信息。使用 -protocols 选项可以获取所有协议的列表。  
+
+-version  
+
+显示版本。  
+
+-buildconf  
+
+显示构建配置，每个选项一行。  
+
+-formats  
+
+显示可用的格式（包括设备）。  
+
+-demuxers  
+
+显示可用的解复用器。  
+
+-muxers  
+
+显示可用的复用器。  
+
+-devices  
+
+显示可用的设备。  
+
+-codecs  
+
+显示 libavcodec 已知的所有编解码器。  
+
+注意，文档中始终使用 “codec” 这个术语，作为更准确的媒体比特流格式的简称。  
+
+-decoders  
+
+显示可用的解码器。  
+
+-encoders  
+
+显示所有可用的编码器。  
+
+-bsfs  
+
+显示可用的比特流过滤器。  
+
+-protocols  
+
+显示可用的协议。  
+
+-filters  
+
+显示可用的 libavfilter 过滤器。  
+
+-pix_fmts  
+
+显示可用的像素格式。  
+
+-sample_fmts  
+
+显示可用的采样格式。  
+
+-layouts  
+
+显示通道名称和标准通道布局。  
+
+-dispositions
+显示流的处置方式。  
+
+-colors  
+
+显示已识别的颜色名称。  
+
+-sources device[,opt1=val1[,opt2=val2]...]  
+
+显示输入设备的自动检测源。某些设备可能提供系统依赖的源名称，这些名称可能无法自动检测。返回的列表不能假定总是完整的。  
+
+ffmpeg -sources pulse,server=192.168.0.4  
+
+-sinks device[,opt1=val1[,opt2=val2]...]  
+
+显示输出设备的自动检测汇。某些设备可能提供系统依赖的汇名称，这些名称可能无法自动检测。返回的列表不能假定总是完整的。  
+
+ffmpeg -sinks pulse,server=192.168.0.4  
+
+-loglevel [flags+]loglevel | -v [flags+]loglevel  
+
+    设置库使用的日志级别和标志。  
+
+    可选的标志前缀可以包含以下值：  
+
+        ‘repeat’  
+
+        表示不应压缩重复的日志输出到第一行，并且将省略 “Last message repeated n times” 这一行。  
+
+        ‘level’  
+
+        表示日志输出应在每条消息行前添加 [级别] 前缀。这可以用作日志着色的替代方案，例如，当将日志转储到文件时。  
+
+        ‘time’  
+
+        表示日志行应以时间信息为前缀。  
+
+        ‘datetime’  
+
+        表示日志行应以日期和时间信息为前缀。  
+
+        也可以通过添加 ‘+’/‘-’ 前缀单独设置/重置标志，而不影响其他标志或更改日志级别。当同时设置标志和日志级别时，最后一个标志值和日志级别之间应使用 ‘+’ 分隔符。
+日志级别是一个字符串或数字，包含以下值之一：  
+
+        ‘quiet, -8’  
+
+        完全不显示任何内容；保持沉默。  
+
+        ‘panic, 0’  
+
+        仅显示可能导致进程崩溃的致命错误，例如断言失败。目前这尚未用于任何内容。  
+
+        ‘fatal, 8’  
+
+        仅显示致命错误。这些是进程绝对无法继续的错误。  
+
+        ‘error, 16’  
+
+        显示所有错误，包括可以恢复的错误。  
+
+        ‘warning, 24’  
+
+        显示所有警告和错误。任何与可能不正确或意外事件相关的消息都将显示。  
+
+        ‘info, 32’  
+
+        在处理过程中显示信息性消息。这是在警告和错误之外的额外内容。这是默认值。  
+
+        ‘verbose, 40’  
+
+        与 info 相同，只是更加详细。  
+
+        ‘debug, 48’  
+
+        显示一切内容，包括调试信息。  
+
+        ‘trace, 56’  
+
+        例如，要启用重复的日志输出，添加级别前缀，并将日志级别设置为详细：  
+
+        ffmpeg -loglevel repeat+level+verbose -i 输入 输出  
+
+        另一个示例是启用重复的日志输出，而不影响当前级别前缀标志或日志级别的状态：  
+
+        ffmpeg [...] -loglevel +repeat  
+
+        默认情况下，程序会将日志输出到标准错误。如果终端支持着色，则会使用颜色标记错误和警告。可以通过设置环境变量 AV_LOG_FORCE_NOCOLOR 来禁用日志着色，或者通过设置环境变量 AV_LOG_FORCE_COLOR 来强制启用日志着色。  
+
+-report  
+
+将完整的命令行和日志输出转储到当前目录下一个名为 program-YYYYMMDD-HHMMSS.log 的文件中。此文件可用于错误报告。它还意味着 -loglevel debug。  
+
+将环境变量 FFREPORT 设置为任何值都有相同的效果。如果值是一个以 ‘:’ 分隔的 key=value 序列，这些选项将影响报告；如果选项值包含特殊字符或选项分隔符 ‘:’（请参阅 ffmpeg-utils 手册中的 “引用和转义” 部分），则必须对选项值进行转义。  
+
+以下选项被识别：  
+
+file  
+
+设置用于报告的文件名；%p 被扩展为程序的名称，%t 被扩展为时间戳，%% 被扩展为普通的 %  
+
+level  
+
+使用数值设置日志详细程度级别（参见 -loglevel）。  
+
+例如，要将报告输出到名为 ffreport.log 的文件中，并使用日志级别 32（日志级别 info 的别名）：  
+
+FFREPORT=file=ffreport.log:level=32 ffmpeg -i 输入 输出  
+
+解析环境变量中的错误不是致命的，也不会出现在报告中。  
+
+-hide_banner  
+
+禁止打印横幅。  
+
+所有 FFmpeg 工具通常会显示版权声明、构建选项和库版本。可以使用此选项来禁止打印这些信息。  
+
+-cpuflags flags (全局)  
+
+允许设置和清除 CPU 标志。此选项用于测试。除非你知道自己在做什么，否则不要使用它。  
+
+    ffmpeg -cpuflags -sse+mmx ...  
+
+    ffmpeg -cpuflags mmx ...  
+
+    ffmpeg -cpuflags 0 ...  
+
+    此选项的可能标志为：  
+
+    ‘x86’  
+
+        ‘mmx’  
+
+        ‘mmxext’  
+
+        ‘sse’  
+
+        ‘sse2’  
+
+        ‘sse2slow’  
+
+        ‘sse3’  
+
+        ‘sse3slow’  
+
+        ‘ssse3’  
+
+        ‘atom’  
+
+        ‘sse4.1’  
+
+        ‘sse4.2’  
+
+        ‘avx’  
+
+        ‘avx2’  
+
+        ‘xop’  
+
+        ‘fma3’  
+
+        ‘fma4’  
+
+        ‘3dnow’  
+
+        ‘3dnowext’  
+
+        ‘bmi1’  
+
+        ‘bmi2’  
+
+        ‘cmov’  
+
+    ‘ARM’  
+
+        ‘armv5te’  
+
+        ‘armv6’  
+
+        ‘armv6t2’  
+
+        ‘vfp’  
+
+        ‘vfpv3’  
+
+        ‘neon’  
+
+        ‘setend’  
+
+    ‘AArch64’  
+
+        ‘armv8’  
+
+        ‘vfp’  
+
+        ‘neon’  
+
+    ‘PowerPC’  
+
+        ‘altivec’  
+
+    ‘特定处理器’  
+
+        ‘pentium2’  
+
+        ‘pentium3’  
+
+        ‘pentium4’  
+
+        ‘k6’  
+
+        ‘k62’  
+
+        ‘athlon’  
+
+        ‘athlonxp’  
+
+        ‘k8’  
+
+-cpucount count (全局)  
+
+覆盖 CPU 数量的检测。此选项用于测试。除非你知道自己在做什么，否则不要使用它。  
+
+ffmpeg -cpucount 2  
+
+-max_alloc bytes  
+
+设置 ffmpeg 的 malloc 函数族在堆上分配块的最大大小限制。使用此选项时要极度小心。如果你不了解这样做的全部后果，请不要使用。默认值是 INT_MAX。  
+
+
+
+## 5.3 AVOptions
+这些选项由 libavformat、libavdevice 和 libavcodec 库直接提供。要查看可用的 AVOptions 列表，请使用 -help 选项。它们被分为两类：  
+
+通用  
+
+这些选项可以设置给任何容器、编解码器或设备。通用选项在容器/设备的 AVFormatContext 选项下列出，在编解码器的 AVCodecContext 选项下列出。  
+
+私有  
+
+这些选项特定于给定的容器、设备或编解码器。私有选项在它们对应的容器/设备/编解码器下列出。  
+
+例如，要将 MP3 文件的头部写为 ID3v2.3 而不是默认的 ID3v2.4，可以使用 MP3 复用器的 id3v2_version 私有选项：  
+
+ffmpeg -i input.flac -id3v2_version 3 out.mp3  
+
+所有编解码器的 AVOptions 都是按流设置的，因此应该附加流限定符：
+ffmpeg -i multichannel.mxf -map 0:v:0 -map 0:a:0 -map 0:a:0 -c:a:0 ac3 -b:a:0 640k -ac:a:1 2 -c:a:1 aac -b:2 128k out.mp4  
+
+在上面的例子中，一个多声道音频流被映射两次用于输出。第一个实例使用 ac3 编解码器和 640k 的比特率进行编码。第二个实例被下混到 2 个声道，并使用 aac 编解码器进行编码。使用输出流的绝对索引为其指定了 128k 的比特率。  
+
+注意：对于布尔值 AVOptions，不能使用 -nooption 语法，应使用 -option 0/-option 1。  
+
+注意：通过在选项名称前添加 v/a/s 来指定每个流的 AVOptions 的旧的、未被文档记录的方式现在已经过时，很快就会被移除。  
+
+
+## 5.4 主要选项  
+
+-f fmt (输入/输出)  
+
+强制输入或输出文件格式。通常情况下，输入文件的格式会自动检测，输出文件的格式则根据文件扩展名猜测，因此在大多数情况下不需要使用此选项。  
+
+-i url (输入)  
+
+输入文件的 URL。  
+
+-y (全局)  
+
+在不询问的情况下覆盖输出文件。  
+
+-n (全局)  
+
+不覆盖输出文件，如果指定的输出文件已经存在，则立即退出。  
+
+-stream_loop number (输入)
+设置输入流循环的次数。循环次数为 0 表示不循环，循环次数为 -1 表示无限循环。  
+
+-recast_media (全局)  
+
+允许强制使用与解复用器检测或指定的媒体类型不同的解码器。对于作为数据流复用的媒体数据解码很有用。  
+
+-c[:stream_specifier] codec (输入/输出，按流)  
+
+-codec[:stream_specifier] codec (输入/输出，按流)  
+
+选择一个编码器（在输出文件之前使用）或解码器（在输入文件之前使用）用于一个或多个流。codec 是解码器/编码器的名称，或者是一个特殊的值 copy（仅用于输出），表示该流不会被重新编码。  
+
+例如：  
+
+ffmpeg -i INPUT -map 0 -c:v libx264 -c:a copy OUTPUT  
+
+将对所有视频流使用 libx264 进行编码，并复制所有音频流。  
+
+对于每个流，最后匹配的 c 选项将被应用，因此：  
+
+ffmpeg -i INPUT -map 0 -c copy -c:v:1 libx264 -c:a:137 libvorbis OUTPUT  
+
+将复制所有流，除了第二个视频流，它将使用 libx264 进行编码，以及第 138 个音频流，它将使用 libvorbis 进行编码。  
+
+-t duration (输入/输出)  
+
+当作为输入选项使用（在 -i 之前）时，限制从输入文件中读取的数据持续时间。  
+
+当作为输出选项使用（在输出 URL 之前）时，在其持续时间达到 duration 后停止写入输出。  
+
+duration 必须是一个时间持续时间的规范，详情请参阅 ffmpeg-utils(1) 手册中的时间持续时间部分。  
+
+-to 和 -t 是互斥的，且 -t 优先。  
+
+-to position (输入/输出)  
+
+在 position 时停止写入输出或读取输入。position 必须是一个时间持续时间的规范，详情请参阅 ffmpeg-utils(1) 手册中的时间持续时间部分。  
+
+-to 和 -t 是互斥的，且 -t 优先。  
+
+-fs limit_size (输出)  
+
+设置文件大小限制，以字节为单位表示。在超过限制后，不会再写入任何字节块。输出文件的大小会略大于请求的文件大小。  
+
+-ss position (输入/输出)  
+
+当作为输入选项使用（在 -i 之前）时，在输入文件中定位到 position。请注意，在大多数格式中，无法精确地定位，因此 ffmpeg 会定位到 position 之前的最近一个定位点。当进行转码且启用了 -accurate_seek（默认情况下启用）时，定位点与 position 之间的额外部分将被解码并丢弃。当进行流复制或使用了 -noaccurate_seek 时，该部分将被保留。
+当作为输出选项使用（在输出 URL 之前）时，解码但丢弃输入，直到时间戳达到 position。
+position 必须是一个时间持续时间的规范，详情请参阅 ffmpeg-utils(1) 手册中的时间持续时间部分。  
+
+-sseof position (输入)  
+
+与 -ss 选项类似，但相对于 “文件末尾”。也就是说，负值表示文件中的早期位置，0 表示文件末尾。  
+
+-isync input_index (输入)  
+
+将一个输入指定为同步源。  
+
+这将计算目标输入和参考输入的起始时间差，并将目标文件的时间戳按该差值进行偏移。为了获得预期的结果，两个输入的时间戳应源自同一时钟源。如果设置了 copyts，则必须同时设置 start_at_zero。如果任一输入没有起始时间戳，则不会进行同步调整。  
+
+可接受的值是指向有效的 ffmpeg 输入索引的值。如果同步参考是目标索引本身或 -1，则不会对目标时间戳进行调整。同步参考不能自身同步到其他输入。  
+
+默认值为 -1。  
+
+-itsoffset offset (输入)  
+
+设置输入时间偏移。  
+
+offset 必须是一个时间持续时间的规范，详情请参阅 ffmpeg-utils(1) 手册中的时间持续时间部分。  
+
+该偏移量将被添加到输入文件的时间戳中。指定正值偏移量意味着相应的流将被延迟指定的时间持续长度。  
+
+-itsscale scale (输入，按流)  
+
+重新缩放输入时间戳。scale 应该是一个浮点数。  
+
+-timestamp date (输出)  
+
+在容器中设置录制时间戳。  
+
+date 必须是一个日期规范，详情请参阅 ffmpeg-utils(1) 手册中的日期部分。  
+
+-metadata[:metadata_specifier] key=value (输出，按元数据)  
+
+设置一个元数据键值对。  
+
+可以提供一个可选的 metadata_specifier 来在流、章节或程序上设置元数据。详情请参阅 -map_metadata 文档。  
+
+此选项会覆盖使用 -map_metadata 设置的元数据。也可以通过使用空值来删除元数据。  
+
+例如，设置输出文件的标题：  
+
+ffmpeg -i in.avi -metadata title="my title" out.flv  
+
+设置第一个音频流的语言：  
+
+ffmpeg -i INPUT -metadata:s:a:0 language=eng OUTPUT  
+
+-disposition[:stream_specifier] value (输出，按流)  
+
+为流设置处置标志。  
+
+默认值：默认情况下，所有处置标志都会从输入流复制过来，除非此选项适用的输出流是由复杂的过滤图提供的 - 在这种情况下，默认情况下不会设置任何处置标志。  
+
+value 是一系列用 “+” 或 “-” 分隔的处置标志。以 “+” 为前缀会添加指定的处置标志，以 “-” 为前缀则会移除它。如果第一个标志也以 “+” 或 “-” 为前缀，则最终的处置标志是默认值更新为 value。如果第一个标志没有前缀，则最终的处置标志是 value。也可以通过将其设置为 0 来清除处置标志。  
+
+如果未为输出文件指定任何 -disposition 选项，ffmpeg 将自动在每个类型的第一个流上设置 “default” 处置标志，当输出文件中有多个这种类型的流且没有流已被标记为默认流时。
+-dispositions 选项列出了已知的处置标志。  
+
+例如，将第二个音频流设置为默认流：  
+
+ffmpeg -i in.mkv -c copy -disposition:a:1 default out.mkv  
+
+将第二个字幕流设置为默认流，并从第一个字幕流移除默认处置标志：  
+
+ffmpeg -i in.mkv -c copy -disposition:s:0 0 -disposition:s:1 default out.mkv  
+
+添加嵌入式封面/缩略图：  
+
+ffmpeg -i in.mp4 -i IMAGE -map 0 -map 1 -c copy -c:v:1 png -disposition:v:1 attached_pic out.mp4  
+
+为第一个音频流添加 “original” 处置标志并移除 “comment” 处置标志，同时不移除其他处置标志：  
+
+ffmpeg -i in.mkv -c copy -disposition:a:0 +original-comment out.mkv  
+
+为第一个音频流移除 “original” 处置标志并添加 “comment” 处置标志，同时不移除其他处置标志：  
+
+ffmpeg -i in.mkv -c copy -disposition:a:0 -original+comment out.mkv  
+
+仅在第一个音频流上设置 “original” 和 “comment” 处置标志（并移除其他处置标志）：  
+
+ffmpeg -i in.mkv -c copy -disposition:a:0 original+comment out.mkv  
+
+从第一个音频流移除所有处置标志：  
+
+ffmpeg -i in.mkv -c copy -disposition:a:0 0 out.mkv  
+
+并非所有复用器都支持嵌入式缩略图，而那些支持的复用器也仅支持少数几种格式，如 JPEG 或 PNG。  
+
+-program [title=title:][program_num=program_num:]st=stream[:st=stream...] (输出)  
+
+创建一个具有指定标题、program_num 并添加指定流的程序。  
+
+-stream_group [map=input_file_id=stream_group][type=type:]st=stream[:st=stream][:stg=stream_group][:id=stream_group_id...] (输出)  
+
+创建一个指定类型的 stream_group_id 的流组，或者通过映射输入组，添加指定的流和/或之前定义的流组。  
+
+type 可以是以下之一：  
+
+iamf_audio_element  
+
+将属于同一 IAMF 音频元素的流分组  
+
+对于这种组类型，有以下可用选项：  
+
+audio_element_type  
+
+音频元素类型。支持以下值：  
+
+channel  
+
+可扩展的声道音频表示  
+
+scene  
+
+环境声表示  
+
+demixing  
+
+用于重建可扩展的声道音频表示的解混信息。此选项必须与其余选项用 “,” 分隔，并接受以下 key=value 选项：  
+
+parameter_id  
+
+帧中的参数块可能引用的标识符
+
+
+## 5.5 视频选项
+-vframes number (输出)  
+
+设置输出的视频帧数。这是一个过时的别名，用于替代 -frames:v，你应该使用后者。  
+
+-r[:stream_specifier] fps (输入/输出，按流)  
+
+设置帧率（Hz 值、分数或缩写）。  
+
+作为输入选项时，忽略文件中存储的任何时间戳，而是假设帧率为 fps 来生成时间戳。这与用于某些输入格式（如 image2 或 v4l2）的 -framerate 选项不同（在 FFmpeg 的旧版本中曾相同）。如果不确定，请使用 -framerate 而不是输入选项 -r。  
+
+作为输出选项时：  
+
+视频编码：在编码之前复制或丢弃帧，以实现恒定的输出帧率 fps。  
+
+视频流复制：向复用器表明 fps 是流的帧率。在这种情况下，不会丢弃或复制任何数据。如果 fps 与根据数据包时间戳确定的实际流帧率不匹配，则可能会产生无效文件。请参阅 setts 比特流过滤器。  
+
+-fpsmax[:stream_specifier] fps (输出，按流)  
+
+设置最大帧率（Hz 值、分数或缩写）。  
+
+当输出帧率自动设置且高于此值时，限制输出帧率。在批量处理或输入帧率被错误检测为非常高时很有用。它不能与 -r 同时设置。在流复制期间会被忽略。  
+
+-s[:stream_specifier] size (输入/输出，按流)  
+
+设置帧大小。  
+
+作为输入选项时，这是某些解复用器识别的 video_size 私有选项的快捷方式，这些解复用器的帧大小要么未存储在文件中，要么是可配置的（例如，原始视频或视频采集器）。  
+
+作为输出选项时，这会在相应的过滤图的末尾插入 scale 视频过滤器。请直接使用 scale 过滤器将其插入到开头或其他位置。  
+
+格式为 “wxh”（默认值与源相同）。  
+
+-aspect[:stream_specifier] aspect (输出，按流)  
+
+设置视频显示的宽高比。  
+
+aspect 可以是一个浮点数字符串，或者是一个 num:den 形式的字符串，其中 num 和 den 分别是宽高比的分子和分母。例如，“4:3”、“16:9”、“1.3333” 和 “1.7777” 都是有效的参数值。  
+
+如果与 -vcodec copy 一起使用，它将影响存储在容器级别的宽高比，但不会影响存储在编码帧中的宽高比（如果存在）。  
+
+-display_rotation[:stream_specifier] rotation (输入，按流)  
+
+设置视频旋转元数据。  
+
+rotation 是一个十进制数字，指定在显示之前视频应逆时针旋转的度数。  
+
+此选项将覆盖文件中存储的旋转/显示变换元数据（如果存在）。当视频正在转码（而不是复制）且启用了 -autorotate 时，视频将在过滤阶段进行旋转。否则，如果复用器支持，元数据将被写入输出文件。  
+
+如果给出了 -display_hflip 和/或 -display_vflip 选项，则它们将在本选项指定的旋转之后应用。  
+
+-display_hflip[:stream_specifier] (输入，按流)  
+
+设置在显示时图像是否应水平翻转。  
+
+请参阅 -display_rotation 选项以了解更多详细信息。  
+
+-display_vflip[:stream_specifier] (输入，按流)  
+
+设置在显示时图像是否应垂直翻转。  
+
+请参阅 -display_rotation 选项以了解更多详细信息。  
+
+-vn (输入/输出)  
+
+作为输入选项时，阻止文件中的所有视频流被过滤或自动选择或映射到任何输出。请参阅 -discard 选项以单独禁用流。  
+
+作为输出选项时，禁用视频录制，即自动选择或映射任何视频流。对于完全手动控制，请参阅 -map 选项。  
+
+-vcodec codec (输出)  
+
+设置视频编解码器。这是 -codec:v 的别名。  
+
+-pass[:stream_specifier] n (输出，按流)  
+
+选择通过次数（1 或 2）。它用于进行两遍视频编码。在第一遍中，视频的统计数据被记录到一个日志文件中（请参阅 -passlogfile 选项），在第二遍中，使用该日志文件以精确请求的比特率生成视频。在第一遍中，你可能只需要停用音频并将输出设置为 null，以下是 Windows 和 Unix 的示例：  
+
+ffmpeg -i foo.mov -c:v libxvid -pass 1 -an -f rawvideo -y NUL  
+
+ffmpeg -i foo.mov -c:v libxvid -pass 1 -an -f rawvideo -y /dev/null  
+
+-passlogfile[:stream_specifier] prefix (输出，按流)  
+
+将两遍日志文件名前缀设置为 prefix，默认文件名前缀为 “ffmpeg2pass”。完整的文件名将是 PREFIX-N.log，其中 N 是特定于输出流的数字。  
+
+-vf filtergraph (输出)  
+
+创建由 filtergraph 指定的过滤图，并用它来过滤流。  
+
+这是 -filter:v 的别名，请参阅 -filter 选项。  
+
+-autorotate  
+
+根据文件元数据自动旋转视频。默认启用，使用 -noautorotate 禁用。  
+
+-autoscale  
+
+根据第一帧的分辨率自动缩放视频。默认启用，使用 -noautoscale 禁用。当禁用 autoscale 时，过滤图的所有输出帧可能不会具有相同的分辨率，并且可能不适用于某些编码器/复用器。因此，除非你确实知道自己在做什么，否则不建议禁用它。自行承担禁用 autoscale 的风险  
+
+## 5.6 高级视频选项
+-pix_fmt[:stream_specifier] format (输入/输出，按流)  
+
+设置像素格式。使用 -pix_fmts 来显示所有支持的像素格式。如果选定的像素格式无法被选择，ffmpeg 将会打印一个警告并选择编码器支持的最佳像素格式。如果 pix_fmt 前缀为一个 +，ffmpeg 将会在无法选择请求的像素格式时退出，并且在过滤图中禁用自动转换。如果 pix_fmt 是一个单独的 +，ffmpeg 将选择与输入（或图输出）相同的像素格式，并禁用自动转换。  
+
+-sws_flags flags (输入/输出)  
+
+为 libswscale 库设置默认标志。这些标志将被自动插入的 scale 过滤器以及简单过滤图中的过滤器使用，除非在过滤图定义中被覆盖。  
+
+请参阅 ffmpeg-scaler 手册以获取缩放器选项的列表。  
+
+-rc_override[:stream_specifier] override (输出，按流)  
+
+特定间隔的速率控制覆盖，格式为 “int,int,int” 列表，以斜杠分隔。前两个值是开始和结束的帧号，最后一个值是如果为正则使用的量化器，或者如果为负则是质量因子。  
+
+-vstats  
+
+将视频编码统计信息转储到 vstats_HHMMSS.log。请参阅 vstats 文件格式部分以获取格式描述。  
+
+-vstats_file file  
+
+将视频编码统计信息转储到文件。请参阅 vstats 文件格式部分以获取格式描述。  
+
+-vstats_version file  
+
+指定要使用的 vstats 格式版本。默认值为 2。请参阅 vstats 文件格式部分以获取格式描述。  
+
+-vtag fourcc/tag (输出)  
+
+强制视频标签/fourcc。这是 -tag:v 的别名。  
+
+-force_key_frames[:stream_specifier] time[,time...] (输出，按流)  
+
+-force_key_frames[:stream_specifier] expr:expr (输出，按流)  
+
+-force_key_frames[:stream_specifier] source (输出，按流)  
+
+force_key_frames 可以接受以下形式的参数：  
+
+time[,time...]  
+
+如果参数由时间戳组成，ffmpeg 将会把指定的时间四舍五入到最接近的输出时间戳（根据编码器时间基准），并在第一个时间戳等于或大于计算出的时间戳的帧上强制一个关键帧。请注意，如果编码器时间基准太粗糙，那么关键帧可能会被强制在时间戳低于指定时间的帧上。默认的编码器时间基准是输出帧率的倒数，但可以通过 -enc_time_base 来设置其他值。
+如果其中一个时间是 “chapters[delta]”，它将被扩展为文件中所有章节的开始时间，偏移量为 delta，以秒为单位的时间表示。这个选项可以用来确保在输出文件的章节标记或其他指定位置有一个寻址点。  
+
+例如，要在 5 分钟时插入一个关键帧，并且在每个章节开始前 0.1 秒插入关键帧：  
+
+-force_key_frames 0:05:00,chapters-0.1  
+
+expr:expr  
+
+如果参数以前缀 expr: 开头，字符串 expr 将被当作表达式进行解释，并且对每一帧进行评估。如果评估结果非零，则会强制一个关键帧。  
+
+expr 中的表达式可以包含以下常量：  
+
+n  
+
+当前正在处理的帧的编号，从 0 开始  
+
+n_forced  
+
+强制帧的数量  
+
+prev_forced_n  
+
+上一个强制帧的编号，如果没有强制过关键帧，则为 NAN  
+
+prev_forced_t  
+
+上一个强制帧的时间，如果没有强制过关键帧，则为 NAN  
+
+t  
+
+当前正在处理的帧的时间  
+
+例如，要每 5 秒强制一个关键帧，可以指定：  
+
+-force_key_frames expr:gte(t,n_forced*5)  
+
+要在上一个强制帧的时间后 5 秒强制一个关键帧，从第 13 秒开始：  
+
+-force_key_frames expr:if(isnan(prev_forced_t),gte(t,13),gte(t,prev_forced_t+5))  
+
+source  
+
+如果参数是 source，ffmpeg 将会在当前正在编码的帧在其源中标记为关键帧时强制一个关键帧。如果这个特定的源帧必须被丢弃，则强制下一个可用的帧成为关键帧。  
+
+请注意，强制太多的关键帧对于某些编码器的前瞻算法是非常有害的：使用固定 GOP 选项或类似的选项会更有效。  
+
+-apply_cropping[:stream_specifier] source (输入，按流)  
+
+根据文件元数据在解码后自动裁剪视频。默认值为 all。  
+
+none (0)  
+
+不应用任何裁剪元数据。  
+
+all (1)  
+
+应用编解码器和容器级别的裁剪。这是默认模式。  
+
+codec (2)  
+
+应用编解码器级别的裁剪。  
+
+container (3)  
+
+应用容器级别的裁剪。  
+
+-copyinkf[:stream_specifier] (输出，按流)  
+ 
+在进行流复制时，也复制在开头发现的非关键帧。  
+
+-init_hw_device type[=name][:device[,key=value...]]  
+
+初始化一个名为 name 的新硬件设备，类型为 type，使用给定的设备参数。如果没有指定名称，它将获得一个默认名称，形式为 “type%d”。  
+
+device 的含义以及以下参数的含义取决于设备类型：  
+
+cuda  
+
+device 是 CUDA 设备的编号。  
+
+以下选项被识别：  
+
+primary_ctx  
+
+如果设置为 1，则使用主设备上下文而不是创建一个新的上下文。  
+
+示例：
+-init_hw_device cuda:1  
+
+选择系统中的第二个设备。  
+
+-init_hw_device cuda:0,primary_ctx=1  
+
+选择第一个设备并使用主设备上下文。  
+
+dxva2  
+
+device 是 Direct3D 9 显示适配器的编号。  
+
+d3d11va  
+
+device 是 Direct3D 11 显示适配器的编号。如果没有指定，它将尝试使用默认的 Direct3D 11 显示适配器，或者第一个硬件 VendorId 由 ‘vendor_id’ 指定的 Direct3D 11 显示适配器。  
+
+示例：  
+
+-init_hw_device d3d11va  
+
+在默认的 Direct3D 11 显示适配器上创建一个 d3d11va 设备。  
+
+-init_hw_device d3d11va:1  
+
+在由索引 1 指定的 Direct3D 11 显示适配器上创建一个 d3d11va 设备。  
+
+-init_hw_device d3d11va:,vendor_id=0x8086  
+
+在第一个硬件 VendorId 为 0x8086 的 Direct3D 11 显示适配器上创建一个 d3d11va 设备。  
+
+vaapi  
+
+device 可以是一个 X11 显示名称、一个 DRM 渲染节点或一个 DirectX 适配器索引。如果没有指定，它将尝试打开默认的 X11 显示（$DISPLAY），然后是第一个 DRM 渲染节点（/dev/dri/renderD128），或者在 Windows 上的默认 DirectX 适配器。  
+
+以下选项被识别：  
+
+kernel_driver  
+
+当未指定 device 时，使用此选项来指定与所需设备相关联的内核驱动程序的名称。只有在启用了硬件加速方法 drm 和 vaapi 时，此选项才可用。  
+
+vendor_id  
+
+当未指定 device 和 kernel_driver 时，使用此选项来指定与所需设备相关联的供应商 ID。只有在启用了硬件加速方法 drm 和 vaapi 并且未指定 kernel_driver 时，此选项才可用。  
+
+示例：  
+
+-init_hw_device vaapi  
+
+在默认设备上创建一个 vaapi 设备。  
+
+-init_hw_device vaapi:/dev/dri/renderD129  
+
+在 DRM 渲染节点 /dev/dri/renderD129 上创建一个 vaapi 设备。  
+
+-init_hw_device vaapi:1  
+
+在 DirectX 适配器 1 上创建一个 vaapi 设备。  
+
+-init_hw_device vaapi:,kernel_driver=i915  
+
+在与内核驱动程序 ‘i915’ 相关联的设备上创建一个 vaapi 设备。  
+
+-init_hw_device vaapi:,vendor_id=0x8086  
+
+在与供应商 ID ‘0x8086’ 相关联的设备上创建一个 vaapi 设备。  
+
+vdpau  
+
+device 是一个 X11 显示名称。如果没有指定，它将尝试打开默认的 X11 显示（$DISPLAY）。  
+
+qsv  
+
+device 选择 ‘MFX_IMPL_*’ 中的一个值。允许的值有：  
+
+auto  
+
+sw  
+
+hw  
+
+auto_any  
+
+hw_any  
+
+hw2  
+
+hw3  
+
+hw4  
+
+如果未指定，则使用 ‘auto_any’。（注意，通过创建平台适当的子设备（‘dxva2’ 或 ‘d3d11va’ 或 ‘vaapi’），然后从该设备派生 QSV 设备，可能更容易实现 QSV 的期望结果。）  
+
+以下选项被识别：  
+
+child_device
+指定 Linux 上的 DRM 渲染节点或 Windows 上的 DirectX 适配器。  
+
+child_device_type  
+
+选择平台适当的子设备类型。在 Windows 上，如果在配置时指定了 --enable-libvpl，则默认子设备类型为 ‘d3d11va’；如果在配置时指定了 --enable-libmfx，则默认子  
+
+
+
+
+
 
 
 
